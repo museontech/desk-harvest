@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>摸鱼农场 Desk Harvest — 挂在屏幕底部的治愈种田小游戏</title>
+    <script type="module" crossorigin src="./assets/index-Chjozgro.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-344gzNHJ.css">
+  </head>
+  <body>
+    <div id="app" class="mode-office">
+      <!-- Top Workspace Backdrop (simulates real workday screen above the bottom farm strip) -->
+      <section id="desktop-backdrop">
+        <div class="backdrop-controls">
+          <div class="mode-switcher" role="tablist">
+            <button class="mode-btn active" data-mode="office" id="btn-mode-office">💼 办公桌面预览</button>
+            <button class="mode-btn" data-mode="zen" id="btn-mode-zen">🌿 纯享壁纸</button>
+            <button class="mode-btn" data-mode="expanded" id="btn-mode-expanded">🔍 放大农场</button>
+          </div>
+        </div>
+
+        <!-- Mock Office Workspace View -->
+        <div class="mock-office" id="mock-office">
+          <div class="mock-window">
+            <div class="mock-titlebar">
+              <div class="traffic-lights">
+                <span class="tl red"></span>
+                <span class="tl yellow"></span>
+                <span class="tl green"></span>
+              </div>
+              <div class="mock-doc-title" id="mock-doc-title">📄 Q4_核心业务复盘与下周工作计划.md — 已自动保存</div>
+              <div class="mock-status-tag" id="mock-status-tag">在线 · 假装忙碌中</div>
+            </div>
+            <div class="mock-body">
+              <aside class="mock-sidebar">
+                <div class="mock-nav-heading">工作空间</div>
+                <div class="mock-nav-item active">📊 Q4 复盘周报</div>
+                <div class="mock-nav-item">📋 需求排期表</div>
+                <div class="mock-nav-item">💬 每日站会纪要</div>
+                <div class="mock-nav-item">☕ 下午茶拼单</div>
+                <div class="mock-tip-box" id="mock-tip-box">
+                  <strong>💡 体验提示</strong>
+                  <p>看屏幕最底部！农场就静静挂在工作窗口下方自动种田。</p>
+                  <p>按 <code>ESC</code> 可一键触发「老板键」秒隐藏！</p>
+                </div>
+              </aside>
+              <main class="mock-editor" contenteditable="true" spellcheck="false">
+                <h2>Q4 增长复盘与自动化提效纪要</h2>
+                <p class="mock-meta">更新时间：今天 14:20 · 负责人：摸鱼打工人 · 状态：稳步推进中</p>
+                <h3>一、本周核心进展（可自由编辑，真假难辨）</h3>
+                <ul>
+                  <li>完成跨部门对齐会议 3 场，沉淀方法论文档 2 份（期间 Rusty 帮我收了 12 茬小麦）。</li>
+                  <li>优化全链路自动化流转效率，引入浇水机器人与生物燃料转化机制，人效提升 240%。</li>
+                  <li>推进下阶段 OKR 拆解：解锁「续命金咖啡豆」并再养一只监工橘猫。</li>
+                </ul>
+                <table class="mock-table">
+                  <thead>
+                    <tr>
+                      <th>模块</th>
+                      <th>当前进度</th>
+                      <th>备注</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>核心指标对齐</td>
+                      <td><span class="badge-ok">已完成</span></td>
+                      <td>边开会边看底部小人自动收菜</td>
+                    </tr>
+                    <tr>
+                      <td>自动化产能升级</td>
+                      <td><span class="badge-run">进行中</span></td>
+                      <td>拖动底部农场或用 A/D 键左右平移</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </main>
+            </div>
+          </div>
+        </div>
+
+        <!-- Zen Cozy Wallpaper View -->
+        <div class="zen-backdrop" id="zen-backdrop">
+          <div class="zen-card">
+            <div class="zen-badge">DESK HARVEST · 屏幕底部摸鱼种田</div>
+            <h1 id="zen-title">你专心工作，Rusty 替你种田</h1>
+            <p id="zen-sub">拖动底部农场或按 A / D 左右浏览 · 点击成熟作物可直接收获 · 点击小机器人或橘猫可撸它们加速</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom-Pinned Rusty's Retirement Style Farm Dock -->
+      <section id="farm-dock">
+        <!-- Left slim Rusty-style icon rail -->
+        <nav class="side-rail" aria-label="Farm tools">
+          <button class="rail-btn" data-panel="crops" id="rail-crops" title="种子 / Crops">
+            <span class="rail-ico">🌱</span>
+            <span class="rail-lbl" data-i18n="crops">作物</span>
+          </button>
+          <button class="rail-btn" data-panel="build" id="rail-build" title="建造 / Build">
+            <span class="rail-ico">🏗️</span>
+            <span class="rail-lbl" data-i18n="build">建造</span>
+          </button>
+          <button class="rail-btn" data-panel="bots" id="rail-bots" title="机器人 / Bots">
+            <span class="rail-ico">🤖</span>
+            <span class="rail-lbl" data-i18n="bots">帮手</span>
+          </button>
+          <button class="rail-btn" data-panel="upgrades" id="rail-upgrades" title="升级 / Upgrades">
+            <span class="rail-ico">⬆️</span>
+            <span class="rail-lbl" data-i18n="upgrades">升级</span>
+          </button>
+        </nav>
+
+        <!-- Popout compact drawer (opens right above the farm strip on the left) -->
+        <div class="farm-drawer hidden" id="farm-drawer">
+          <div class="drawer-header">
+            <span class="drawer-title" id="drawer-title">选择作物</span>
+            <button class="drawer-close" id="drawer-close">✕</button>
+          </div>
+          <div class="drawer-content" id="drawer-content"></div>
+        </div>
+
+        <!-- Main Pixel-Art Farm Canvas Viewport -->
+        <div class="farm-viewport" id="farm-viewport">
+          <canvas id="farm-canvas"></canvas>
+
+          <!-- Top-right slim resource & action strip -->
+          <div class="farm-hud">
+            <div class="hud-pill" title="零件币 / Spare Parts">
+              <span>🪙</span><strong id="hud-parts">45</strong>
+            </div>
+            <div class="hud-pill" title="生物燃料 / Biofuel">
+              <span>⚡</span><strong id="hud-biofuel">18</strong>
+            </div>
+            <div class="hud-pill" title="累计收获 / Harvested">
+              <span>🌾</span><strong id="hud-harvested">0</strong>
+            </div>
+            <div class="hud-pill hud-slack" title="今日摸鱼时长 / Slacking Time">
+              <span>☕</span><strong id="hud-slack">00:00</strong>
+            </div>
+            <div class="hud-pill hud-day" id="hud-day">暖阳午后</div>
+
+            <button class="hud-icon-btn" id="btn-mute" title="音效开关 / Mute">🔊</button>
+            <button class="hud-icon-btn" id="btn-lang" title="切换中英文">EN</button>
+            <button class="hud-boss-btn" id="btn-boss" title="老板键 (ESC)">🕶️ 老板键</button>
+          </div>
+
+          <!-- Active Build Placement Banner -->
+          <div class="build-banner hidden" id="build-banner">
+            <span id="build-banner-text">正在建造</span>
+            <button id="build-cancel">取消 (ESC)</button>
+          </div>
+
+          <!-- Subtle bottom-left helper hint -->
+          <div class="farm-hint" id="farm-hint">
+            拖动或 A/D 平移 · 点击地块种植/浇水/收获 · 撸机器人加速
+          </div>
+        </div>
+      </section>
+
+      <!-- Stealth Boss-Key Taskbar (shown when ESC / Boss Key is pressed) -->
+      <footer id="stealth-bar" class="hidden">
+        <div class="stealth-left">
+          <span class="stealth-dot"></span>
+          <span>System Monitor · Q4 Sync OK · CPU 14% · Memory 42%</span>
+        </div>
+        <button id="btn-restore-farm" class="stealth-restore">按 ESC 或点击恢复底部农场</button>
+      </footer>
+    </div>
+
+  </body>
+</html>
